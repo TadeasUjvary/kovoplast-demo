@@ -1,301 +1,377 @@
 <!DOCTYPE html>
-<html lang="cs" class="scroll-smooth">
+<html lang="cs">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KovoPlast — Kovovýroba & Plastovýroba | Zakázková výroba na míru</title>
-  <meta name="description" content="Zakázková kovovýroba a plastovýroba na míru. CNC obrábění, svařování, ohýbání plechu, vstřikování plastů a 3D tisk. Spolehlivý partner pro vaši výrobu." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#0c0e13',
-            panel: '#13161d',
-            steel: '#1c2029',
-            line: '#272c38',
-            accent: '#f97316',
-            accent2: '#fb923c',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Archivo', 'Inter', 'sans-serif'],
-          },
-        },
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FERROX — Přesná kovovýroba | CNC, laser, svařování</title>
+<meta name="description" content="FERROX — zakázková kovovýroba s přesností ±0,02 mm. CNC obrábění, laserové řezání, ohýbání plechu, svařování a svařované konstrukce. Ocel, nerez, hliník." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        base: '#08080a',
+        raise: '#101013',
+        edge: 'rgba(255,255,255,0.07)',
+        molten: '#ff5a1f',
+        ember: '#ff8a4d',
+        ash: '#8b8b94',
       },
-    };
-  </script>
-  <style>
-    body { background:#0c0e13; }
-    .grain { background-image: radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px); background-size: 4px 4px; }
-    .hero-grid { background-image: linear-gradient(rgba(249,115,22,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,.07) 1px, transparent 1px); background-size: 64px 64px; }
-    .clip-tag { clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
-    .fade-up { opacity:0; transform: translateY(24px); transition: all .7s cubic-bezier(.16,1,.3,1); }
-    .fade-up.in { opacity:1; transform: none; }
-    ::selection { background:#f97316; color:#0c0e13; }
-  </style>
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        sans: ['"Space Grotesk"', 'sans-serif'],
+        mono: ['"Space Mono"', 'monospace'],
+      },
+    },
+  },
+};
+</script>
+<style>
+  :root { --ease: cubic-bezier(.16,1,.3,1); }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { background:#08080a; cursor: none; }
+  @media (hover:none) { body { cursor:auto; } #cur,#curDot { display:none; } }
+
+  /* film grain */
+  .grain::after{
+    content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* custom cursor */
+  #cur{position:fixed;top:0;left:0;width:34px;height:34px;border:1px solid rgba(255,255,255,.45);border-radius:999px;pointer-events:none;z-index:90;transform:translate(-50%,-50%);transition:width .4s var(--ease),height .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease);mix-blend-mode:difference}
+  #curDot{position:fixed;top:0;left:0;width:4px;height:4px;background:#fff;border-radius:999px;pointer-events:none;z-index:91;transform:translate(-50%,-50%);mix-blend-mode:difference}
+  .cur-grow #cur{width:64px;height:64px;background:rgba(255,255,255,.9);border-color:transparent}
+
+  .reveal{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none;filter:blur(0)}
+  [data-d="1"]{transition-delay:.08s}[data-d="2"]{transition-delay:.16s}[data-d="3"]{transition-delay:.24s}[data-d="4"]{transition-delay:.32s}
+
+  .marquee{display:flex;width:max-content;animation:scroll 38s linear infinite}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .marq-wrap:hover .marquee{animation-play-state:paused}
+
+  .sheen{background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,0) 38%),radial-gradient(120% 120% at 100% 0%,rgba(255,90,31,.10),transparent 55%),#101013}
+  .ring-machined{background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.05) 0 1px,transparent 1px 13px),radial-gradient(circle at 50% 42%,rgba(255,90,31,.20),transparent 60%)}
+  .hl-top{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .txt-out{-webkit-text-stroke:1px rgba(255,255,255,.18);color:transparent}
+  ::selection{background:#ff5a1f;color:#08080a}
+  .nav-line span{transition:transform .45s var(--ease),opacity .3s var(--ease)}
+</style>
 </head>
-<body class="font-sans text-slate-300 antialiased selection:bg-accent">
+<body class="grain font-sans text-white/90 overflow-x-hidden">
 
-  <!-- NAV -->
-  <nav x-data="{ open:false, scrolled:false }" @scroll.window="scrolled = window.scrollY > 24"
-       :class="scrolled ? 'bg-ink/90 backdrop-blur border-b border-line' : 'bg-transparent'"
-       class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-      <a href="#top" class="flex items-center gap-2.5">
-        <span class="grid h-9 w-9 place-items-center bg-accent font-display text-lg font-900 text-ink clip-tag">K</span>
-        <span class="font-display text-xl font-800 tracking-tight text-white">KOVO<span class="text-accent">PLAST</span></span>
-      </a>
-      <div class="hidden items-center gap-8 lg:flex">
-        <a href="#sluzby" class="text-sm font-medium text-slate-400 transition hover:text-white">Služby</a>
-        <a href="#proces" class="text-sm font-medium text-slate-400 transition hover:text-white">Proces</a>
-        <a href="#proc-my" class="text-sm font-medium text-slate-400 transition hover:text-white">Proč my</a>
-        <a href="#reference" class="text-sm font-medium text-slate-400 transition hover:text-white">Reference</a>
-        <a href="#kontakt" class="text-sm font-medium text-slate-400 transition hover:text-white">Kontakt</a>
-        <a href="#poptavka" class="bg-accent px-5 py-2.5 text-sm font-700 text-ink transition hover:bg-accent2 clip-tag">Nezávazná poptávka</a>
-      </div>
-      <button @click="open=!open" class="lg:hidden text-white" aria-label="Menu">
-        <svg x-show="!open" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        <svg x-show="open" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <div x-show="open" x-collapse class="border-t border-line bg-ink px-5 py-4 lg:hidden">
-      <div class="flex flex-col gap-1">
-        <a @click="open=false" href="#sluzby" class="py-2.5 text-slate-300">Služby</a>
-        <a @click="open=false" href="#proces" class="py-2.5 text-slate-300">Proces</a>
-        <a @click="open=false" href="#proc-my" class="py-2.5 text-slate-300">Proč my</a>
-        <a @click="open=false" href="#reference" class="py-2.5 text-slate-300">Reference</a>
-        <a @click="open=false" href="#kontakt" class="py-2.5 text-slate-300">Kontakt</a>
-        <a @click="open=false" href="#poptavka" class="mt-2 bg-accent px-5 py-3 text-center font-700 text-ink clip-tag">Nezávazná poptávka</a>
-      </div>
-    </div>
-  </nav>
+<div id="cur"></div><div id="curDot"></div>
 
-  <!-- HERO -->
-  <header id="top" class="relative overflow-hidden border-b border-line bg-ink pt-32 pb-20 lg:pt-44 lg:pb-28">
-    <div class="absolute inset-0 hero-grid opacity-60"></div>
-    <div class="absolute -left-40 top-20 h-96 w-96 rounded-full bg-accent/10 blur-3xl"></div>
-    <div class="absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-accent/5 blur-3xl"></div>
-    <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
-      <span class="inline-flex items-center gap-2 border border-line bg-panel px-4 py-1.5 text-xs font-600 uppercase tracking-widest text-accent clip-tag">
-        <span class="h-1.5 w-1.5 bg-accent"></span> Zakázková výroba od roku 1998
-      </span>
-      <h1 class="mt-6 max-w-4xl font-display text-5xl font-900 leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
-        Kovovýroba a plastovýroba
-        <span class="text-accent">přesně na míru</span>
+<!-- NAV : fluid island -->
+<nav x-data="{open:false}" class="fixed inset-x-0 top-0 z-[80] flex justify-center px-4">
+  <div class="mt-5 flex w-full max-w-3xl items-center justify-between rounded-full border border-edge bg-base/70 px-3 py-2.5 pl-6 backdrop-blur-xl hl-top">
+    <a href="#top" data-i class="font-display text-lg font-800 tracking-tight">FERR<span class="text-molten">O</span>X</a>
+    <div class="hidden items-center gap-9 md:flex">
+      <a href="#sluzby" data-i class="text-[13px] text-ash transition-colors duration-300 hover:text-white">Služby</a>
+      <a href="#proces" data-i class="text-[13px] text-ash transition-colors duration-300 hover:text-white">Proces</a>
+      <a href="#park" data-i class="text-[13px] text-ash transition-colors duration-300 hover:text-white">Vybavení</a>
+      <a href="#odvetvi" data-i class="text-[13px] text-ash transition-colors duration-300 hover:text-white">Reference</a>
+    </div>
+    <a href="#poptavka" data-i class="group hidden items-center gap-2 rounded-full bg-white py-2 pl-5 pr-2 text-[13px] font-600 text-base transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97] md:flex">
+      Poptávka
+      <span class="grid h-7 w-7 place-items-center rounded-full bg-base text-white transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] group-hover:translate-x-[3px] group-hover:-translate-y-[2px]">→</span>
+    </a>
+    <button @click="open=!open" class="nav-line relative h-9 w-9 md:hidden" aria-label="Menu">
+      <span class="absolute left-1/2 top-1/2 block h-px w-5 -translate-x-1/2 bg-white" :class="open?'rotate-45':'-translate-y-1.5'"></span>
+      <span class="absolute left-1/2 top-1/2 block h-px w-5 -translate-x-1/2 bg-white" :class="open?'-rotate-45':'translate-y-1.5'"></span>
+    </button>
+  </div>
+
+  <!-- mobile overlay -->
+  <div x-show="open" x-transition.opacity.duration.400ms class="fixed inset-0 z-[79] flex flex-col justify-center gap-2 bg-base/90 px-8 backdrop-blur-2xl md:hidden">
+    <template x-for="(l,i) in [['Služby','#sluzby'],['Proces','#proces'],['Vybavení','#park'],['Reference','#odvetvi'],['Poptávka','#poptavka']]" :key="i">
+      <a @click="open=false" :href="l[1]" x-show="open"
+         x-transition:enter="transition duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
+         x-transition:enter-start="translate-y-12 opacity-0" x-transition:enter-end="translate-y-0 opacity-100"
+         :style="`transition-delay:${i*70}ms`"
+         class="font-display text-5xl font-700 tracking-tight" x-text="l[0]"></a>
+    </template>
+  </div>
+</nav>
+
+<!-- HERO : editorial split -->
+<header id="top" class="relative min-h-[100dvh] overflow-hidden px-5 pt-36 md:px-10 md:pt-44">
+  <div class="pointer-events-none absolute -left-40 top-10 h-[34rem] w-[34rem] rounded-full bg-molten/10 blur-[120px]"></div>
+  <div class="pointer-events-none absolute inset-0 opacity-[.4]" style="background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:84px 84px"></div>
+
+  <div class="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-[1.4fr_.9fr] lg:items-end">
+    <div>
+      <div data-i class="reveal flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.32em] text-ash">
+        <span class="h-px w-10 bg-molten"></span> C–01 / přesná kovovýroba
+      </div>
+      <h1 class="reveal mt-7 font-display font-800 leading-[.92] tracking-[-0.03em]" data-d="1">
+        <span class="block text-[clamp(2.7rem,11.5vw,9.5rem)]">Z PLECHU</span>
+        <span class="block text-[clamp(2.7rem,11.5vw,9.5rem)] txt-out">VZNIKÁ</span>
+        <span class="block text-[clamp(2.7rem,11.5vw,9.5rem)]">PŘESNOST<span class="text-molten">.</span></span>
       </h1>
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-400">
-        Od jednoho kusu po sériovou výrobu. Navrhneme, vyrobíme a dodáme díly z kovu i plastu — s důrazem na přesnost, termíny a férovou cenu.
+      <p class="reveal mt-9 max-w-md text-[15px] leading-relaxed text-ash" data-d="2">
+        Zakázková kovovýroba pro strojírenství, automotive a stavbu strojů. Od jednoho prototypu po sérii — ocel, nerez, hliník, tolerance až ±0,02&nbsp;mm.
       </p>
-      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-        <a href="#poptavka" class="bg-accent px-7 py-4 text-center font-700 text-ink transition hover:bg-accent2 clip-tag">Poptat výrobu →</a>
-        <a href="#sluzby" class="border border-line bg-panel px-7 py-4 text-center font-600 text-white transition hover:border-accent">Naše služby</a>
-      </div>
-      <dl class="mt-16 grid grid-cols-2 gap-px overflow-hidden border border-line bg-line sm:grid-cols-4">
-        <div class="bg-panel p-6"><dt class="font-display text-3xl font-800 text-white">25+</dt><dd class="mt-1 text-sm text-slate-500">let na trhu</dd></div>
-        <div class="bg-panel p-6"><dt class="font-display text-3xl font-800 text-white">3 200+</dt><dd class="mt-1 text-sm text-slate-500">realizovaných zakázek</dd></div>
-        <div class="bg-panel p-6"><dt class="font-display text-3xl font-800 text-white">±0,02 mm</dt><dd class="mt-1 text-sm text-slate-500">přesnost obrábění</dd></div>
-        <div class="bg-panel p-6"><dt class="font-display text-3xl font-800 text-white">98 %</dt><dd class="mt-1 text-sm text-slate-500">dodávek včas</dd></div>
-      </dl>
-    </div>
-  </header>
-
-  <!-- SLUŽBY -->
-  <section id="sluzby" class="border-b border-line bg-ink py-20 lg:py-28">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div class="fade-up max-w-2xl">
-        <span class="text-xs font-700 uppercase tracking-widest text-accent">Co umíme</span>
-        <h2 class="mt-3 font-display text-4xl font-800 text-white lg:text-5xl">Dvě divize, jeden dodavatel</h2>
-        <p class="mt-4 text-slate-400">Spojujeme kovovýrobu a plastovýrobu pod jednou střechou — ušetříte čas i náklady na koordinaci více dodavatelů.</p>
-      </div>
-
-      <div class="mt-14 grid gap-6 lg:grid-cols-2">
-        <!-- KOVOVÝROBA -->
-        <div class="fade-up border border-line bg-panel p-8">
-          <div class="flex items-center gap-4">
-            <span class="grid h-12 w-12 place-items-center bg-accent/10 text-accent clip-tag">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9h.01M9 13h.01M9 17h.01"/></svg>
-            </span>
-            <h3 class="font-display text-2xl font-800 text-white">Kovovýroba</h3>
-          </div>
-          <p class="mt-4 text-sm leading-relaxed text-slate-400">Komplexní zpracování kovů — od přípravy materiálu po finální povrchovou úpravu a montáž.</p>
-          <ul class="mt-6 grid gap-px overflow-hidden border border-line bg-line text-sm sm:grid-cols-2">
-            <li class="bg-steel p-4 text-slate-300">CNC obrábění (frézování, soustružení)</li>
-            <li class="bg-steel p-4 text-slate-300">Laserové řezání plechu</li>
-            <li class="bg-steel p-4 text-slate-300">Ohýbání a tváření plechu</li>
-            <li class="bg-steel p-4 text-slate-300">Svařování MIG/MAG, TIG</li>
-            <li class="bg-steel p-4 text-slate-300">Zámečnické konstrukce</li>
-            <li class="bg-steel p-4 text-slate-300">Povrchové úpravy a lakování</li>
-          </ul>
-        </div>
-
-        <!-- PLASTOVÝROBA -->
-        <div class="fade-up border border-line bg-panel p-8">
-          <div class="flex items-center gap-4">
-            <span class="grid h-12 w-12 place-items-center bg-accent/10 text-accent clip-tag">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 3-2 5-2 8a5 5 0 0 1-10 0c0-3-2-5-2-8a7 7 0 0 1 7-7z"/></svg>
-            </span>
-            <h3 class="font-display text-2xl font-800 text-white">Plastovýroba</h3>
-          </div>
-          <p class="mt-4 text-sm leading-relaxed text-slate-400">Výroba plastových dílů a komponent — prototypy i série, s vlastní nástrojárnou.</p>
-          <ul class="mt-6 grid gap-px overflow-hidden border border-line bg-line text-sm sm:grid-cols-2">
-            <li class="bg-steel p-4 text-slate-300">Vstřikování plastů</li>
-            <li class="bg-steel p-4 text-slate-300">CNC obrábění plastů</li>
-            <li class="bg-steel p-4 text-slate-300">3D tisk a prototypování</li>
-            <li class="bg-steel p-4 text-slate-300">Výroba forem a nástrojů</li>
-            <li class="bg-steel p-4 text-slate-300">Termoformování</li>
-            <li class="bg-steel p-4 text-slate-300">Montáž a kompletace</li>
-          </ul>
-        </div>
+      <div class="reveal mt-10 flex flex-wrap items-center gap-6" data-d="3">
+        <a href="#poptavka" data-i class="group flex items-center gap-3 rounded-full bg-molten py-2.5 pl-7 pr-2.5 text-[14px] font-600 text-base transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.97]">
+          Nezávazná poptávka
+          <span class="grid h-9 w-9 place-items-center rounded-full bg-base text-white transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] group-hover:translate-x-[3px] group-hover:-translate-y-[2px]">↗</span>
+        </a>
+        <a href="#sluzby" data-i class="text-[14px] text-ash underline decoration-white/15 underline-offset-[6px] transition-colors duration-300 hover:text-white">Co umíme</a>
       </div>
     </div>
-  </section>
 
-  <!-- PROCES -->
-  <section id="proces" class="relative border-b border-line bg-ink py-20 grain lg:py-28">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div class="fade-up max-w-2xl">
-        <span class="text-xs font-700 uppercase tracking-widest text-accent">Jak to probíhá</span>
-        <h2 class="mt-3 font-display text-4xl font-800 text-white lg:text-5xl">Od poptávky k hotovému dílu</h2>
-      </div>
-      <div class="mt-14 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-4">
-        <div class="fade-up bg-panel p-7">
-          <span class="font-display text-5xl font-900 text-line">01</span>
-          <h3 class="mt-3 font-display text-lg font-700 text-white">Poptávka & konzultace</h3>
-          <p class="mt-2 text-sm text-slate-400">Pošlete výkres nebo popis. Do 24 hodin se ozveme s návrhem řešení.</p>
-        </div>
-        <div class="fade-up bg-panel p-7">
-          <span class="font-display text-5xl font-900 text-line">02</span>
-          <h3 class="mt-3 font-display text-lg font-700 text-white">Cenová nabídka</h3>
-          <p class="mt-2 text-sm text-slate-400">Transparentní kalkulace včetně materiálu, termínu a možností optimalizace.</p>
-        </div>
-        <div class="fade-up bg-panel p-7">
-          <span class="font-display text-5xl font-900 text-line">03</span>
-          <h3 class="mt-3 font-display text-lg font-700 text-white">Výroba</h3>
-          <p class="mt-2 text-sm text-slate-400">Vyrobíme díl na moderních CNC strojích s průběžnou kontrolou kvality.</p>
-        </div>
-        <div class="fade-up bg-panel p-7">
-          <span class="font-display text-5xl font-900 text-line">04</span>
-          <h3 class="mt-3 font-display text-lg font-700 text-white">Kontrola & dodání</h3>
-          <p class="mt-2 text-sm text-slate-400">Výstupní kontrola, protokol a dodání na vámi určené místo.</p>
-        </div>
+    <!-- spec panel : double-bezel -->
+    <div class="reveal rounded-[2rem] border border-edge bg-white/[.03] p-2" data-d="2">
+      <div class="sheen hl-top rounded-[calc(2rem-0.5rem)] p-7">
+        <div class="ring-machined mb-7 aspect-[5/3] w-full rounded-2xl"></div>
+        <dl class="divide-y divide-white/[.06] font-mono text-[12px]">
+          <div class="flex items-center justify-between py-3"><dt class="text-ash">TOLERANCE</dt><dd>±0,02 mm</dd></div>
+          <div class="flex items-center justify-between py-3"><dt class="text-ash">MATERIÁL</dt><dd>ocel · nerez · Al</dd></div>
+          <div class="flex items-center justify-between py-3"><dt class="text-ash">SÉRIE</dt><dd>1 ks – 50 000+</dd></div>
+          <div class="flex items-center justify-between py-3"><dt class="text-ash">PROVOZ</dt><dd>od r. 1998</dd></div>
+        </dl>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- PROČ MY -->
-  <section id="proc-my" class="border-b border-line bg-ink py-20 lg:py-28">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-        <div class="fade-up">
-          <span class="text-xs font-700 uppercase tracking-widest text-accent">Proč KovoPlast</span>
-          <h2 class="mt-3 font-display text-4xl font-800 text-white lg:text-5xl">Partner, na kterého se dá spolehnout</h2>
-          <p class="mt-4 text-slate-400">Nejsme jen subdodavatel. Pomáháme optimalizovat konstrukci dílu tak, aby byl levnější na výrobu a spolehlivější v provozu.</p>
-          <div class="mt-8 flex flex-col gap-4">
-            <div class="flex gap-4"><span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center bg-accent text-ink clip-tag">✓</span><div><h3 class="font-700 text-white">Kov i plast pod jednou střechou</h3><p class="text-sm text-slate-400">Jeden dodavatel, jedna faktura, žádné předávání mezi firmami.</p></div></div>
-            <div class="flex gap-4"><span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center bg-accent text-ink clip-tag">✓</span><div><h3 class="font-700 text-white">Dodržujeme termíny</h3><p class="text-sm text-slate-400">98 % zakázek dodáno včas — máme to černé na bílém.</p></div></div>
-            <div class="flex gap-4"><span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center bg-accent text-ink clip-tag">✓</span><div><h3 class="font-700 text-white">Vlastní nástrojárna</h3><p class="text-sm text-slate-400">Formy a přípravky vyrobíme sami — rychleji a levněji.</p></div></div>
-            <div class="flex gap-4"><span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center bg-accent text-ink clip-tag">✓</span><div><h3 class="font-700 text-white">Kontrola kvality ISO 9001</h3><p class="text-sm text-slate-400">Měřicí protokol ke každé sérii, dohledatelnost materiálu.</p></div></div>
+  <!-- marquee ticker -->
+  <div class="marq-wrap relative mt-20 overflow-hidden border-y border-edge py-5 md:mt-28">
+    <div class="marquee gap-12 font-display text-2xl font-700 uppercase tracking-tight text-white/25 md:text-3xl">
+      <span>CNC frézování</span><span class="text-molten/60">✦</span><span>Laserové řezání</span><span class="text-molten/60">✦</span><span>Ohýbání plechu</span><span class="text-molten/60">✦</span><span>Svařování TIG/MIG</span><span class="text-molten/60">✦</span><span>Soustružení</span><span class="text-molten/60">✦</span><span>Konstrukce</span><span class="text-molten/60">✦</span>
+      <span>CNC frézování</span><span class="text-molten/60">✦</span><span>Laserové řezání</span><span class="text-molten/60">✦</span><span>Ohýbání plechu</span><span class="text-molten/60">✦</span><span>Svařování TIG/MIG</span><span class="text-molten/60">✦</span><span>Soustružení</span><span class="text-molten/60">✦</span><span>Konstrukce</span><span class="text-molten/60">✦</span>
+    </div>
+  </div>
+</header>
+
+<!-- SLUŽBY : asymmetric bento -->
+<section id="sluzby" class="px-5 py-28 md:px-10 md:py-40">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.32em] text-ash"><span class="h-px w-10 bg-molten"></span> 02 — co děláme</div>
+        <h2 class="mt-6 max-w-2xl font-display text-[clamp(2.2rem,6vw,4.6rem)] font-800 leading-[.95] tracking-[-0.03em]">Kompletní zpracování kovu pod jednou střechou</h2>
+      </div>
+      <p class="max-w-xs text-[14px] leading-relaxed text-ash">Nepřeposíláme zakázky dál. Od dělení materiálu po finální povrchovou úpravu — vše u nás v hale.</p>
+    </div>
+
+    <div class="grid gap-3 md:auto-rows-[15rem] md:grid-cols-12">
+      <article data-i class="reveal group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-edge bg-white/[.03] p-2 md:col-span-7 md:row-span-2">
+        <div class="sheen hl-top flex h-full flex-col justify-between rounded-[1.35rem] p-8">
+          <span class="font-mono text-[12px] text-molten">/01</span>
+          <div>
+            <h3 class="font-display text-3xl font-700 md:text-4xl">CNC obrábění</h3>
+            <p class="mt-3 max-w-md text-[14px] leading-relaxed text-ash">Frézování a soustružení na 5osých centrech. Komplexní díly z bloku i odlitku, opakovatelná přesnost v sérii.</p>
+            <div class="mt-6 flex flex-wrap gap-2 font-mono text-[11px] text-ash">
+              <span class="rounded-full border border-edge px-3 py-1">5osé frézování</span>
+              <span class="rounded-full border border-edge px-3 py-1">CNC soustružení</span>
+              <span class="rounded-full border border-edge px-3 py-1">±0,02 mm</span>
+            </div>
           </div>
         </div>
-        <div class="fade-up grid grid-cols-2 gap-px overflow-hidden border border-line bg-line">
-          <div class="bg-panel p-8"><div class="font-display text-4xl font-900 text-accent">24 h</div><p class="mt-2 text-sm text-slate-400">odezva na poptávku</p></div>
-          <div class="bg-panel p-8"><div class="font-display text-4xl font-900 text-accent">120+</div><p class="mt-2 text-sm text-slate-400">stálých zákazníků</p></div>
-          <div class="bg-panel p-8"><div class="font-display text-4xl font-900 text-accent">5 os.</div><p class="mt-2 text-sm text-slate-400">CNC strojů v provozu</p></div>
-          <div class="bg-panel p-8"><div class="font-display text-4xl font-900 text-accent">ČR + EU</div><p class="mt-2 text-sm text-slate-400">dodáváme v rámci Evropy</p></div>
+      </article>
+
+      <article data-i data-d="1" class="reveal group overflow-hidden rounded-[1.75rem] border border-edge bg-white/[.03] p-2 md:col-span-5">
+        <div class="sheen hl-top flex h-full flex-col justify-between rounded-[1.35rem] p-7">
+          <span class="font-mono text-[12px] text-molten">/02</span>
+          <div><h3 class="font-display text-2xl font-700">Laserové řezání</h3><p class="mt-2 text-[13px] leading-relaxed text-ash">Vláknový laser do 20 mm oceli. Čisté hrany bez otřepů.</p></div>
+        </div>
+      </article>
+
+      <article data-i data-d="2" class="reveal group overflow-hidden rounded-[1.75rem] border border-edge bg-white/[.03] p-2 md:col-span-5">
+        <div class="sheen hl-top flex h-full flex-col justify-between rounded-[1.35rem] p-7">
+          <span class="font-mono text-[12px] text-molten">/03</span>
+          <div><h3 class="font-display text-2xl font-700">Ohýbání plechu</h3><p class="mt-2 text-[13px] leading-relaxed text-ash">CNC ohraňovací lisy, přesné ohyby a tváření do 3 m.</p></div>
+        </div>
+      </article>
+
+      <article data-i class="reveal group overflow-hidden rounded-[1.75rem] border border-edge bg-white/[.03] p-2 md:col-span-4">
+        <div class="sheen hl-top flex h-full flex-col justify-between rounded-[1.35rem] p-7">
+          <span class="font-mono text-[12px] text-molten">/04</span>
+          <div><h3 class="font-display text-2xl font-700">Svařování</h3><p class="mt-2 text-[13px] leading-relaxed text-ash">TIG, MIG/MAG. Certifikovaní svářeči, ocel i nerez.</p></div>
+        </div>
+      </article>
+
+      <article data-i data-d="1" class="reveal group overflow-hidden rounded-[1.75rem] border border-edge bg-white/[.03] p-2 md:col-span-4">
+        <div class="sheen hl-top flex h-full flex-col justify-between rounded-[1.35rem] p-7">
+          <span class="font-mono text-[12px] text-molten">/05</span>
+          <div><h3 class="font-display text-2xl font-700">Konstrukce</h3><p class="mt-2 text-[13px] leading-relaxed text-ash">Svařované rámy, ocelové konstrukce a jednoúčelové stroje.</p></div>
+        </div>
+      </article>
+
+      <article data-i data-d="2" class="reveal group overflow-hidden rounded-[1.75rem] border border-edge bg-white/[.03] p-2 md:col-span-4">
+        <div class="sheen hl-top flex h-full flex-col justify-between rounded-[1.35rem] p-7">
+          <span class="font-mono text-[12px] text-molten">/06</span>
+          <div><h3 class="font-display text-2xl font-700">Povrchové úpravy</h3><p class="mt-2 text-[13px] leading-relaxed text-ash">Tryskání, lakování, zinkování, eloxování — řešíme za vás.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCES : sticky editorial -->
+<section id="proces" class="px-5 py-28 md:px-10 md:py-40">
+  <div class="mx-auto grid max-w-7xl gap-16 lg:grid-cols-[.8fr_1.2fr]">
+    <div class="lg:sticky lg:top-32 lg:h-max">
+      <div class="reveal flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.32em] text-ash"><span class="h-px w-10 bg-molten"></span> 03 — jak to běží</div>
+      <h2 class="reveal mt-6 font-display text-[clamp(2.2rem,6vw,4.6rem)] font-800 leading-[.95] tracking-[-0.03em]" data-d="1">Od výkresu<br />k hotovému dílu</h2>
+      <p class="reveal mt-6 max-w-sm text-[14px] leading-relaxed text-ash" data-d="2">Žádné černé skříňky. U každé zakázky víte, v jaké je fázi.</p>
+    </div>
+
+    <div class="space-y-3">
+      <div data-i class="reveal rounded-[1.75rem] border border-edge bg-white/[.03] p-2">
+        <div class="sheen hl-top flex gap-7 rounded-[1.35rem] p-8">
+          <span class="font-display text-5xl font-800 text-white/10">01</span>
+          <div><h3 class="font-display text-2xl font-700">Poptávka & konzultace</h3><p class="mt-2 text-[14px] leading-relaxed text-ash">Pošlete výkres nebo 3D model. Do 24 hodin reagujeme s návrhem řešení a případnou optimalizací dílu pro výrobu.</p></div>
+        </div>
+      </div>
+      <div data-i data-d="1" class="reveal rounded-[1.75rem] border border-edge bg-white/[.03] p-2">
+        <div class="sheen hl-top flex gap-7 rounded-[1.35rem] p-8">
+          <span class="font-display text-5xl font-800 text-white/10">02</span>
+          <div><h3 class="font-display text-2xl font-700">Cenová nabídka</h3><p class="mt-2 text-[14px] leading-relaxed text-ash">Transparentní kalkulace — materiál, operace, termín. Bez skrytých položek.</p></div>
+        </div>
+      </div>
+      <div data-i data-d="2" class="reveal rounded-[1.75rem] border border-edge bg-white/[.03] p-2">
+        <div class="sheen hl-top flex gap-7 rounded-[1.35rem] p-8">
+          <span class="font-display text-5xl font-800 text-white/10">03</span>
+          <div><h3 class="font-display text-2xl font-700">Výroba & kontrola</h3><p class="mt-2 text-[14px] leading-relaxed text-ash">Obrábění na CNC s mezioperační kontrolou. Měřicí protokol ke každé sérii.</p></div>
+        </div>
+      </div>
+      <div data-i data-d="3" class="reveal rounded-[1.75rem] border border-edge bg-white/[.03] p-2">
+        <div class="sheen hl-top flex gap-7 rounded-[1.35rem] p-8">
+          <span class="font-display text-5xl font-800 text-white/10">04</span>
+          <div><h3 class="font-display text-2xl font-700">Expedice</h3><p class="mt-2 text-[14px] leading-relaxed text-ash">Zabalíme, doložíme dokumentaci a dodáme na místo v ČR i EU.</p></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- REFERENCE -->
-  <section id="reference" class="border-b border-line bg-ink py-20 lg:py-28">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div class="fade-up max-w-2xl">
-        <span class="text-xs font-700 uppercase tracking-widest text-accent">Reference</span>
-        <h2 class="mt-3 font-display text-4xl font-800 text-white lg:text-5xl">Pro koho vyrábíme</h2>
-        <p class="mt-4 text-slate-400">Ukázka odvětví, do kterých dlouhodobě dodáváme díly z kovu i plastu.</p>
-      </div>
-      <div class="mt-14 grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-        <div class="group bg-panel p-8 transition hover:bg-steel"><h3 class="font-display text-lg font-700 text-white">Strojírenství</h3><p class="mt-2 text-sm text-slate-400">Komponenty pro výrobní linky a jednoúčelové stroje.</p></div>
-        <div class="group bg-panel p-8 transition hover:bg-steel"><h3 class="font-display text-lg font-700 text-white">Automotive</h3><p class="mt-2 text-sm text-slate-400">Přípravky, držáky a plastové komponenty.</p></div>
-        <div class="group bg-panel p-8 transition hover:bg-steel"><h3 class="font-display text-lg font-700 text-white">Elektrotechnika</h3><p class="mt-2 text-sm text-slate-400">Rozváděčové skříně a krytí zařízení.</p></div>
-        <div class="group bg-panel p-8 transition hover:bg-steel"><h3 class="font-display text-lg font-700 text-white">Potravinářství</h3><p class="mt-2 text-sm text-slate-400">Nerezové konstrukce a hygienické díly.</p></div>
-        <div class="group bg-panel p-8 transition hover:bg-steel"><h3 class="font-display text-lg font-700 text-white">Stavebnictví</h3><p class="mt-2 text-sm text-slate-400">Ocelové konstrukce a zámečnické prvky.</p></div>
-        <div class="group bg-panel p-8 transition hover:bg-steel"><h3 class="font-display text-lg font-700 text-white">Reklama & interiér</h3><p class="mt-2 text-sm text-slate-400">Atypické kovové a plastové prvky na míru.</p></div>
-      </div>
-      <div class="fade-up mt-10 border border-line bg-panel p-8 lg:p-10">
-        <p class="font-display text-xl font-600 leading-relaxed text-white lg:text-2xl">„Za pět let spolupráce jsme nezažili jediné zpoždění. Kvalita dílů je konzistentní a komunikace bezproblémová.“</p>
-        <p class="mt-5 text-sm text-slate-500">— Ing. Pavel Novák, vedoucí nákupu, demo reference</p>
+<!-- STROJOVÝ PARK + čísla -->
+<section id="park" class="px-5 py-28 md:px-10 md:py-40">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.32em] text-ash"><span class="h-px w-10 bg-molten"></span> 04 — vybavení</div>
+    <div class="mt-10 grid gap-3 md:grid-cols-4">
+      <div data-i class="reveal rounded-[1.5rem] border border-edge bg-white/[.03] p-2"><div class="sheen hl-top rounded-[1.1rem] p-7"><div class="font-display text-5xl font-800 text-molten" data-count="6">0</div><p class="mt-2 font-mono text-[12px] text-ash">CNC OBRÁBĚCÍCH CENTER</p></div></div>
+      <div data-i data-d="1" class="reveal rounded-[1.5rem] border border-edge bg-white/[.03] p-2"><div class="sheen hl-top rounded-[1.1rem] p-7"><div class="font-display text-5xl font-800 text-molten"><span data-count="3200">0</span>+</div><p class="mt-2 font-mono text-[12px] text-ash">ZAKÁZEK ROČNĚ</p></div></div>
+      <div data-i data-d="2" class="reveal rounded-[1.5rem] border border-edge bg-white/[.03] p-2"><div class="sheen hl-top rounded-[1.1rem] p-7"><div class="font-display text-5xl font-800 text-molten"><span data-count="98">0</span>%</div><p class="mt-2 font-mono text-[12px] text-ash">DODÁVEK VČAS</p></div></div>
+      <div data-i data-d="3" class="reveal rounded-[1.5rem] border border-edge bg-white/[.03] p-2"><div class="sheen hl-top rounded-[1.1rem] p-7"><div class="font-display text-5xl font-800 text-molten"><span data-count="26">0</span></div><p class="mt-2 font-mono text-[12px] text-ash">LET ZKUŠENOSTÍ</p></div></div>
+    </div>
+
+    <div class="reveal mt-3 rounded-[1.75rem] border border-edge bg-white/[.03] p-2">
+      <div class="sheen hl-top grid gap-px overflow-hidden rounded-[1.35rem] font-mono text-[13px] sm:grid-cols-2">
+        <div class="flex justify-between p-6"><span class="text-ash">5osé CNC centrum</span><span>2× DMG MORI*</span></div>
+        <div class="flex justify-between p-6"><span class="text-ash">Vláknový laser</span><span>4 kW / do 20 mm</span></div>
+        <div class="flex justify-between p-6"><span class="text-ash">Ohraňovací lis</span><span>250 t / 3 m</span></div>
+        <div class="flex justify-between p-6"><span class="text-ash">CNC soustruh</span><span>Ø 420 mm</span></div>
+        <div class="flex justify-between p-6"><span class="text-ash">Svařovna</span><span>TIG · MIG/MAG</span></div>
+        <div class="flex justify-between p-6"><span class="text-ash">Měřicí stroj</span><span>3D CMM</span></div>
       </div>
     </div>
-  </section>
+    <p class="mt-4 font-mono text-[11px] text-white/25">* ukázkové demo údaje — strojový park je smyšlený</p>
+  </div>
+</section>
 
-  <!-- POPTÁVKA -->
-  <section id="poptavka" class="border-b border-line bg-ink py-20 lg:py-28">
-    <div class="mx-auto max-w-5xl px-5 lg:px-8">
-      <div class="fade-up grid gap-10 border border-line bg-panel p-8 lg:grid-cols-5 lg:p-12">
+<!-- ODVĚTVÍ + citace -->
+<section id="odvetvi" class="px-5 py-28 md:px-10 md:py-40">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.32em] text-ash"><span class="h-px w-10 bg-molten"></span> 05 — pro koho</div>
+    <h2 class="reveal mt-6 max-w-3xl font-display text-[clamp(2.2rem,6vw,4.6rem)] font-800 leading-[.95] tracking-[-0.03em]" data-d="1">Díly, na kterých stojí stroje</h2>
+
+    <div class="mt-14 grid gap-px overflow-hidden rounded-[1.5rem] border border-edge sm:grid-cols-2 lg:grid-cols-3">
+      <div data-i class="reveal group bg-white/[.02] p-9 transition-colors duration-500 hover:bg-white/[.05]"><span class="font-mono text-[12px] text-molten">A1</span><h3 class="mt-4 font-display text-2xl font-700">Strojírenství</h3><p class="mt-2 text-[13px] text-ash">Komponenty výrobních linek a jednoúčelových strojů.</p></div>
+      <div data-i data-d="1" class="reveal group bg-white/[.02] p-9 transition-colors duration-500 hover:bg-white/[.05]"><span class="font-mono text-[12px] text-molten">A2</span><h3 class="mt-4 font-display text-2xl font-700">Automotive</h3><p class="mt-2 text-[13px] text-ash">Přípravky, držáky a svařované rámy.</p></div>
+      <div data-i data-d="2" class="reveal group bg-white/[.02] p-9 transition-colors duration-500 hover:bg-white/[.05]"><span class="font-mono text-[12px] text-molten">A3</span><h3 class="mt-4 font-display text-2xl font-700">Energetika</h3><p class="mt-2 text-[13px] text-ash">Nerezové díly a tlakové konstrukce.</p></div>
+      <div data-i class="reveal group bg-white/[.02] p-9 transition-colors duration-500 hover:bg-white/[.05]"><span class="font-mono text-[12px] text-molten">A4</span><h3 class="mt-4 font-display text-2xl font-700">Potravinářství</h3><p class="mt-2 text-[13px] text-ash">Hygienické nerezové konstrukce.</p></div>
+      <div data-i data-d="1" class="reveal group bg-white/[.02] p-9 transition-colors duration-500 hover:bg-white/[.05]"><span class="font-mono text-[12px] text-molten">A5</span><h3 class="mt-4 font-display text-2xl font-700">Stavebnictví</h3><p class="mt-2 text-[13px] text-ash">Ocelové konstrukce a zámečnické prvky.</p></div>
+      <div data-i data-d="2" class="reveal group bg-white/[.02] p-9 transition-colors duration-500 hover:bg-white/[.05]"><span class="font-mono text-[12px] text-molten">A6</span><h3 class="mt-4 font-display text-2xl font-700">Atyp na míru</h3><p class="mt-2 text-[13px] text-ash">Jednorázové kovové prvky dle výkresu.</p></div>
+    </div>
+
+    <figure class="reveal mt-3 rounded-[1.75rem] border border-edge bg-white/[.03] p-2">
+      <blockquote class="sheen hl-top rounded-[1.35rem] p-10 md:p-14">
+        <p class="font-display text-2xl font-700 leading-tight tracking-tight md:text-4xl">„Za pět let spolupráce ani jedno zpoždění. Kvalita dílů je každou sérii stejná — to je u subdodavatele vzácnost.“</p>
+        <figcaption class="mt-7 font-mono text-[12px] text-ash">— ING. P. NOVÁK · VEDOUCÍ NÁKUPU · demo reference</figcaption>
+      </blockquote>
+    </figure>
+  </div>
+</section>
+
+<!-- POPTÁVKA -->
+<section id="poptavka" class="px-5 py-28 md:px-10 md:py-40">
+  <div class="mx-auto max-w-5xl">
+    <div class="reveal rounded-[2rem] border border-edge bg-white/[.03] p-2">
+      <div class="sheen hl-top grid gap-12 rounded-[calc(2rem-0.5rem)] p-8 lg:grid-cols-5 lg:p-14">
         <div class="lg:col-span-2">
-          <span class="text-xs font-700 uppercase tracking-widest text-accent">Nezávazná poptávka</span>
-          <h2 class="mt-3 font-display text-3xl font-800 text-white">Pošlete nám zadání</h2>
-          <p class="mt-4 text-sm text-slate-400">Odpovíme do 24 hodin. Přiložit můžete výkres, model nebo jen slovní popis.</p>
-          <div class="mt-6 space-y-2 text-sm text-slate-400">
-            <p>📞 +420 123 456 789</p>
-            <p>✉️ poptavka@kovoplast-demo.cz</p>
+          <div class="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.32em] text-ash"><span class="h-px w-10 bg-molten"></span> 06 — poptávka</div>
+          <h2 class="mt-6 font-display text-4xl font-800 leading-[.95] tracking-[-0.03em]">Pošlete<br />zadání</h2>
+          <p class="mt-5 text-[14px] leading-relaxed text-ash">Výkres, model nebo jen popis. Odpovíme do 24 hodin.</p>
+          <div class="mt-8 space-y-2 font-mono text-[13px] text-ash">
+            <p>+420 123 456 789</p><p>poptavka@ferrox-demo.cz</p>
           </div>
         </div>
-        <form class="lg:col-span-3" x-data="{ sent:false }" @submit.prevent="sent=true">
-          <div class="grid gap-4 sm:grid-cols-2">
-            <input required type="text" placeholder="Jméno a firma" class="border border-line bg-steel px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-accent" />
-            <input required type="email" placeholder="E-mail" class="border border-line bg-steel px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-accent" />
-            <input type="tel" placeholder="Telefon" class="border border-line bg-steel px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-accent sm:col-span-2" />
-            <textarea required rows="4" placeholder="Popis zakázky — materiál, počet kusů, termín…" class="border border-line bg-steel px-4 py-3 text-sm text-white placeholder-slate-500 outline-none focus:border-accent sm:col-span-2"></textarea>
+        <form class="lg:col-span-3" x-data="{sent:false}" @submit.prevent="sent=true">
+          <div class="grid gap-3 sm:grid-cols-2">
+            <input required placeholder="Jméno a firma" class="rounded-xl border border-edge bg-base/60 px-4 py-3.5 text-[14px] outline-none transition-colors duration-300 placeholder:text-white/30 focus:border-molten" />
+            <input required type="email" placeholder="E-mail" class="rounded-xl border border-edge bg-base/60 px-4 py-3.5 text-[14px] outline-none transition-colors duration-300 placeholder:text-white/30 focus:border-molten" />
+            <input type="tel" placeholder="Telefon" class="rounded-xl border border-edge bg-base/60 px-4 py-3.5 text-[14px] outline-none transition-colors duration-300 placeholder:text-white/30 focus:border-molten sm:col-span-2" />
+            <textarea required rows="4" placeholder="Materiál, počet kusů, termín…" class="rounded-xl border border-edge bg-base/60 px-4 py-3.5 text-[14px] outline-none transition-colors duration-300 placeholder:text-white/30 focus:border-molten sm:col-span-2"></textarea>
           </div>
-          <button type="submit" class="mt-5 w-full bg-accent px-6 py-4 font-700 text-ink transition hover:bg-accent2 clip-tag" x-text="sent ? '✓ Odesláno (demo)' : 'Odeslat poptávku'"></button>
-          <p class="mt-3 text-xs text-slate-600">Toto je demo formulář — odeslání není funkční.</p>
+          <button data-i type="submit" class="group mt-4 flex w-full items-center justify-center gap-3 rounded-full bg-molten py-4 pl-7 pr-3 text-[14px] font-600 text-base transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] active:scale-[.98]">
+            <span x-text="sent?'Odesláno — ozveme se':'Odeslat poptávku'"></span>
+            <span class="grid h-9 w-9 place-items-center rounded-full bg-base text-white transition-transform duration-500 ease-[cubic-bezier(.32,.72,0,1)] group-hover:translate-x-[3px] group-hover:-translate-y-[2px]" x-text="sent?'✓':'↗'"></span>
+          </button>
+          <p class="mt-3 font-mono text-[11px] text-white/25">Demo formulář — odeslání není funkční.</p>
         </form>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- KONTAKT -->
-  <section id="kontakt" class="border-b border-line bg-ink py-20 lg:py-28">
-    <div class="mx-auto max-w-7xl px-5 lg:px-8">
-      <div class="grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
-        <div class="bg-panel p-8"><h3 class="font-display text-lg font-700 text-white">Adresa</h3><p class="mt-3 text-sm text-slate-400">Průmyslová 1234<br/>700 30 Ostrava<br/>Česká republika</p></div>
-        <div class="bg-panel p-8"><h3 class="font-display text-lg font-700 text-white">Kontakt</h3><p class="mt-3 text-sm text-slate-400">+420 123 456 789<br/>info@kovoplast-demo.cz<br/>IČO: 000 000 00 (demo)</p></div>
-        <div class="bg-panel p-8"><h3 class="font-display text-lg font-700 text-white">Provozní doba</h3><p class="mt-3 text-sm text-slate-400">Po–Pá: 6:00 – 18:00<br/>So: dle domluvy<br/>Ne: zavřeno</p></div>
-      </div>
+<!-- FOOTER -->
+<footer class="border-t border-edge px-5 py-16 md:px-10">
+  <div class="mx-auto flex max-w-7xl flex-col gap-10 md:flex-row md:items-end md:justify-between">
+    <div>
+      <a href="#top" data-i class="font-display text-4xl font-800 tracking-tight">FERR<span class="text-molten">O</span>X</a>
+      <p class="mt-4 max-w-xs text-[13px] leading-relaxed text-ash">Přesná zakázková kovovýroba. Ukázkový demo web — veškeré firemní údaje jsou smyšlené.</p>
     </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bg-ink py-12">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 lg:flex-row lg:px-8">
-      <div class="flex items-center gap-2.5">
-        <span class="grid h-8 w-8 place-items-center bg-accent font-display text-base font-900 text-ink clip-tag">K</span>
-        <span class="font-display text-lg font-800 text-white">KOVO<span class="text-accent">PLAST</span></span>
-      </div>
-      <p class="text-sm text-slate-600">© 2026 KovoPlast — ukázkový demo web. Všechny údaje jsou smyšlené.</p>
-      <a href="svetla.html" class="text-sm text-slate-500 underline decoration-line underline-offset-4 transition hover:text-accent">Zobrazit světlou variantu →</a>
+    <div class="grid grid-cols-2 gap-x-16 gap-y-3 font-mono text-[12px] text-ash">
+      <span class="text-white/40">ADRESA</span><span class="text-white/40">KONTAKT</span>
+      <span>Průmyslová 1234<br />700 30 Ostrava</span><span>+420 123 456 789<br />info@ferrox-demo.cz</span>
     </div>
-  </footer>
+  </div>
+  <div class="mx-auto mt-14 flex max-w-7xl items-center justify-between border-t border-edge pt-7 font-mono text-[11px] text-white/30">
+    <span>© 2026 FERROX</span><span>DEMO / TEMPLATE</span>
+  </div>
+</footer>
 
-  <!-- VARIANT SWITCHER -->
-  <a href="svetla.html" class="fixed bottom-5 right-5 z-50 flex items-center gap-2 border border-line bg-panel/90 px-4 py-3 text-xs font-700 text-white backdrop-blur transition hover:border-accent clip-tag">
-    <span class="h-2 w-2 bg-accent"></span> Přepnout: světlá varianta
-  </a>
+<script>
+  // custom cursor
+  const cur=document.getElementById('cur'),dot=document.getElementById('curDot');
+  let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;});
+  (function loop(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop);})();
+  document.querySelectorAll('a,button,input,textarea,[data-i]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cur-grow'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cur-grow'));
+  });
 
-  <script>
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
-  </script>
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // count-up
+  const cio=new IntersectionObserver((es)=>es.forEach(e=>{
+    if(!e.isIntersecting)return; const el=e.target,to=+el.dataset.count; let s=null;
+    const step=t=>{s??=t; const p=Math.min((t-s)/1400,1); const e2=1-Math.pow(1-p,3);
+      el.textContent=Math.floor(e2*to).toLocaleString('cs-CZ'); if(p<1)requestAnimationFrame(step);};
+    requestAnimationFrame(step); cio.unobserve(el);
+  }),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+</script>
 </body>
 </html>
